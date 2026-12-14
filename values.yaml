@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ecommerce-fe-deployment
+  labels:
+    app: ecommerce-fe
+  namespace: ecommerce
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: ecommerce-fe
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: ecommerce-fe
+    spec:
+      containers:
+        - image: 657588917186.dkr.ecr.ap-southeast-1.amazonaws.com/ecommerce/fe:v1
+          name: ecommerce-fe
+          ports:
+            - containerPort: 80
+              name: tcp
+              protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ecommerce-fe-service
+  namespace: ecommerce
+spec:
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+    - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+    - name: tcp
+      port: 80
+      targetPort: 80
+  selector: 
+    app: ecommerce-fe
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ecommerce-fe-ingress
+  namespace: ecommerce
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: ecommerce.hidevops.online
+      http:
+        paths:
+          - backend:
+              service:
+                name: ecommerce-fe-service
+                port:
+                  number: 80
+            path: /
+            pathType: Prefix
