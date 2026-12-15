@@ -120,9 +120,3 @@ export TF_VAR_db_password="<your-password>"
   <br />
 </figure>
 <hr>
-
-
-## Author
-
-**Tran Trung Hieu** - DevOps Engineer
-[GitHub](https://github.com/TranH1eu) | tranhieu071103@gmail.com
