@@ -57,10 +57,12 @@ export TF_VAR_db_password="<your-password>"
 5. The database dump is imported into RDS from the bastion host, since RDS sits in a private subnet.
 
 <!-- 📌 ẢNH 2: Kết quả `terraform apply` thành công (Apply complete!) -->
-![Terraform Apply](ADD_IMAGE_LINK)
+<img width="2559" height="1525" alt="image" src="https://github.com/user-attachments/assets/fc6b1813-3652-453c-872a-6e5c211f4fe7" />
+
 
 <!-- 📌 ẢNH 3: AWS Console hoặc `kubectl get nodes` / `kubectl get pods` cho thấy cluster đang chạy -->
-![EKS Cluster](ADD_IMAGE_LINK)
+<img width="2556" height="1522" alt="image" src="https://github.com/user-attachments/assets/9be7899d-cf7f-4f26-9873-b67833d0b309" />
+
 
 <!-- 📌 ẢNH 4: GitLab CI pipeline chạy thành công (build, push, deploy) -->
 <img width="1916" height="906" alt="image" src="https://github.com/user-attachments/assets/be5bd023-abea-4726-9e44-1b1a69a09127" />
