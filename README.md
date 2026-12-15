@@ -63,7 +63,8 @@ export TF_VAR_db_password="<your-password>"
 ![EKS Cluster](ADD_IMAGE_LINK)
 
 <!-- 📌 ẢNH 4: GitLab CI pipeline chạy thành công (build, push, deploy) -->
-![GitLab Pipeline](ADD_IMAGE_LINK)
+<img width="1916" height="906" alt="image" src="https://github.com/user-attachments/assets/be5bd023-abea-4726-9e44-1b1a69a09127" />
+
 
 <!-- 📌 ẢNH 5: Giao diện web frontend truy cập qua domain -->
 <img width="1898" height="921" alt="Screenshot 2026-11-26 013717" src="https://github.com/user-attachments/assets/82ca4e2e-412d-4173-94ea-45cceec1daf9" />
