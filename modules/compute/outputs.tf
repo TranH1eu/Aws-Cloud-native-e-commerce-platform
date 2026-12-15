@@ -27,3 +27,8 @@ output "bastion_autoscaling_group_name" {
   description = "Tên ASG của Bastion Host"
   value       = aws_autoscaling_group.three_tier_bastion.name
 }
+
+output "eks_cluster_sg_id" {
+  description = "id sg của eks tạo ra cho chính cụm main"
+  value       = aws_eks_cluster.main.vpc_config[0].cluster_security_group_id
+}

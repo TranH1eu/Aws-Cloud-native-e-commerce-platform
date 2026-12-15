@@ -14,3 +14,7 @@ variable "db_subnet_group" {
   type    = bool
   default = false
 }
+variable "eks_sg_id" {
+  type    = string
+  default = null
+}

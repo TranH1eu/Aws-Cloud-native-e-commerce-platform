@@ -230,5 +230,3 @@ resource "aws_eks_access_entry" "gitlab_ci" {
   type              = "STANDARD"
 
 }
-
-

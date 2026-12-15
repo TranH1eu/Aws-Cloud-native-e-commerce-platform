@@ -16,6 +16,7 @@ module "networking" {
   private_sn_cnt  = 2
   public_sn_cnt   = 2
   db_subnet_group = true
+  eks_sg_id       = module.compute.eks_cluster_sg_id
 }
 
 module "compute" {
