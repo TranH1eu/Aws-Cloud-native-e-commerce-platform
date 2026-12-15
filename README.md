@@ -1,0 +1,74 @@
+# Three-Tier E-commerce on AWS EKS with Terraform
+
+Infrastructure as code for a three-tier e-commerce app (Frontend, Backend, MySQL) on AWS. Terraform provisions the network, EKS cluster, ECR, RDS and a bastion host; GitLab CI builds images and updates the Kubernetes Deployments.
+
+> Environment: dev (lab sizing).
+
+<!-- 📌 ẢNH 1: Sơ đồ kiến trúc AWS (VPC 3 tầng, EKS, RDS, ECR, bastion, ingress-nginx, Cloudflare, GitLab CI) -->
+![Architecture](ADD_IMAGE_LINK)
+
+## Tech Stack
+
+AWS (VPC, EKS, ECR, RDS MySQL, IAM, EC2 Auto Scaling), Terraform, Kubernetes, Docker, GitLab CI/CD, ingress-nginx, Cloudflare
+
+## What Terraform Creates
+
+| Module | Resources |
+|---|---|
+| `networking` | VPC, public / private-app / private-db subnets across multiple AZs, Internet Gateway, one NAT Gateway per AZ, route tables, security groups |
+| `compute` | EKS cluster (private subnets) with a managed node group, EKS Access Entries, ECR repositories (frontend, backend) with image scanning, bastion host in an Auto Scaling Group, IAM user and policy for GitLab CI |
+| `database` | RDS MySQL in the private DB subnet group, reachable only from app subnets and the bastion security group |
+
+The root module wires the three modules together and passes outputs between them.
+
+## Project Structure
+
+<!-- 📌 Chỉnh lại tên thư mục cho đúng với repo của bạn -->
+```
+.
+├── modules/
+│   ├── networking/
+│   ├── compute/
+│   └── database/
+└── dev/            # root module (main.tf, variables.tf, outputs.tf)
+```
+
+## Usage
+
+```bash
+cd dev
+terraform init
+terraform plan
+terraform apply
+```
+
+Set sensitive values (for example the database password) with environment variables or an untracked `terraform.tfvars`, and do not commit state files or secrets.
+
+```bash
+export TF_VAR_db_password="<your-password>"
+```
+
+## Deployment Flow
+
+1. `terraform apply` creates the infrastructure.
+2. GitLab CI builds the Docker images and pushes them to ECR.
+3. GitLab CI runs `kubectl set image` to update the Deployments. Permissions are limited by a dedicated IAM user, an EKS Access Entry and a Kubernetes RBAC role that only allows updating Deployments.
+4. Frontend and backend run as Deployment, Service and Ingress, exposed with ingress-nginx and Cloudflare.
+5. The database dump is imported into RDS from the bastion host, since RDS sits in a private subnet.
+
+<!-- 📌 ẢNH 2: Kết quả `terraform apply` thành công (Apply complete!) -->
+![Terraform Apply](ADD_IMAGE_LINK)
+
+<!-- 📌 ẢNH 3: AWS Console hoặc `kubectl get nodes` / `kubectl get pods` cho thấy cluster đang chạy -->
+![EKS Cluster](ADD_IMAGE_LINK)
+
+<!-- 📌 ẢNH 4: GitLab CI pipeline chạy thành công (build, push, deploy) -->
+![GitLab Pipeline](ADD_IMAGE_LINK)
+
+<!-- 📌 ẢNH 5: Giao diện web frontend truy cập qua domain -->
+![Application](ADD_IMAGE_LINK)
+
+## Author
+
+**Tran Trung Hieu** - DevOps Engineer
+[GitHub](https://github.com/TranH1eu) | tranhieu071103@gmail.com
