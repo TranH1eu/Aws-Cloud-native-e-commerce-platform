@@ -30,13 +30,13 @@ The root module wires the three modules together and passes outputs between them
 │   ├── networking/
 │   ├── compute/
 │   └── database/
-└── dev/            # root module (main.tf, variables.tf, outputs.tf)
+└── terraform/            # root module (main.tf, variables.tf, outputs.tf)
 ```
 
 ## Usage
 
 ```bash
-cd dev
+cd terraform
 terraform init
 terraform plan
 terraform apply
@@ -66,7 +66,8 @@ export TF_VAR_db_password="<your-password>"
 ![GitLab Pipeline](ADD_IMAGE_LINK)
 
 <!-- 📌 ẢNH 5: Giao diện web frontend truy cập qua domain -->
-![Application](ADD_IMAGE_LINK)
+<img width="1898" height="921" alt="Screenshot 2026-11-26 013717" src="https://github.com/user-attachments/assets/82ca4e2e-412d-4173-94ea-45cceec1daf9" />
+
 
 ## Author
 
