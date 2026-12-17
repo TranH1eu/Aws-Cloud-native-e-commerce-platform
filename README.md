@@ -101,7 +101,7 @@ export TF_VAR_db_password="<your-password>"
 
   <br />
   <p align="center">
-    <em>Image 3: Gitlab pipeline</em>
+    <em>Image 4: Gitlab pipeline</em>
   </p>
   <br />
 </figure>
@@ -115,7 +115,7 @@ export TF_VAR_db_password="<your-password>"
 
   <br />
   <p align="center">
-    <em>Image 3: Web UI</em>
+    <em>Image 5: Web UI</em>
   </p>
   <br />
 </figure>
